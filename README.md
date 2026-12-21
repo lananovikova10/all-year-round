@@ -23,31 +23,70 @@ You can bring photos, screenshots, your calendar or a photo of a handwritten pag
 
 ```
 all-year-round/
+├── .claude-plugin/          # makes the repo a Claude plugin and its own marketplace
 ├── skills/
 │   └── year-review/
 │       ├── SKILL.md
 │       ├── references/      # copied from shared/ by the sync script
 │       └── assets/          # the printable page template
 ├── shared/                  # reference files used by every skill (edit these)
-├── scripts/sync-shared.sh   # copies shared/ into each skill
+├── scripts/
+│   ├── sync-shared.sh       # copies shared/ into each skill
+│   └── build-zip.sh         # builds the ZIP for the Claude app
+├── .github/workflows/       # attaches the ZIP to each release
 ├── ATTRIBUTION.md
 ├── LICENSE                  # CC BY-NC-SA 4.0, for the content
 └── LICENSE-CODE             # MIT, for scripts/
 ```
 
+## Install
+
+### Claude app (web and desktop)
+
+1. Download `all-year-round.zip` from the [latest release](https://github.com/lananovikova10/all-year-round/releases/latest).
+2. In Claude, open the **Plugins** page, click **Add**, then **Upload plugin**, and choose the ZIP.
+
+All the skills install together. To update, download the new ZIP and upload it again.
+
+### Claude Code
+
+```bash
+claude plugin marketplace add lananovikova10/all-year-round
+```
+
+```bash
+claude plugin install all-year-round@all-year-round
+```
+
+Claude Code picks up new versions from the repository. In Claude Code the skills carry the plugin name in front, for example `/all-year-round:year-review`, but you can also just say "let's review my year".
+
+### Other agents (Cursor, Codex, OpenCode and more)
+
+```bash
+npx skills add lananovikova10/all-year-round
+```
+
+Or copy the folders from `skills/` into your agent's skills directory.
+
 ## How to use
 
-1. Copy the folders from `skills/` into your agent's skills directory, or open this repository in your agent.
-2. Start a new conversation and ask the agent to start your year review.
-3. Answer at your own pace. You can stop after any step and continue later.
+1. Start a new conversation and ask the agent to start your year review.
+2. Answer at your own pace. You can stop after any step and continue later.
 
-Your answers are saved in a `my-year/` folder. It's in `.gitignore`, so your journal and printouts don't end up in the repository. If you work somewhere else, keep them out of public commits.
+When the agent works in a folder on your computer, your answers are saved in a `my-year/` folder. In this repository it's in `.gitignore`, so your journal and printouts don't end up in commits. If you work somewhere else, keep them out of public commits.
 
 To print a page, open the HTML file in a browser and print it or save it as a PDF.
 
 ## Contributing
 
 Edit the reference files in `shared/`, then run `bash scripts/sync-shared.sh` so every skill gets the update.
+
+To release a new version:
+
+1. Raise `version` in `.claude-plugin/plugin.json`, for example to `0.2.0`, and commit.
+2. Publish a GitHub release with the tag `v0.2.0`.
+
+The release workflow checks that the tag matches the version, builds `all-year-round.zip` and attaches it to the release. To build the ZIP yourself, run `bash scripts/build-zip.sh`.
 
 ## License
 

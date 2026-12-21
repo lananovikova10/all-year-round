@@ -1,0 +1,16 @@
+{
+  "name": "all-year-round",
+  "owner": {
+    "name": "Lana Novikova"
+  },
+  "metadata": {
+    "description": "AI skills to reflect on the past year and plan the next one."
+  },
+  "plugins": [
+    {
+      "name": "all-year-round",
+      "source": "./",
+      "description": "Guided conversations to reflect on the past year and plan the next one, each ending with a page you can print."
+    }
+  ]
+}
