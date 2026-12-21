@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<!--
+  Printable "My year ahead" page for the year-ahead skill.
+
+  How to fill it (for the agent):
+  - Copy this file to my-year/<year>-plan.html and edit the copy.
+  - Replace every sample text with the person's own words from the journal, in their language.
+    Translate the headings and labels into that language too, and set <html lang>.
+  - Delete any <section> whose step is in the journal's `skipped` or `private` list.
+  - Delete an area card when the person has no goal for it, and a triplet they did not choose.
+  - The secret wish is not in this template on purpose. Only if the person clearly asks for it,
+    add it before the signature as a <section> with an <h2> and a <div class="closing">.
+  - If the person did only part 1, delete the "first stretch", "first small step" and
+    "when it gets hard" sections.
+  - Leave the date and signature lines empty: they are for signing by hand.
+  - Keep the footer: it carries the attribution the license requires.
+  - Keep the page self-contained: no external fonts, scripts or stylesheets.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My year ahead · 2027</title>
+<style>
+  /* shared print styles: start (edit shared/print.css, then run scripts/sync-shared.sh) */
+  @page { size: A4; margin: 14mm 15mm 16mm; }
+
+  :root {
+    --ink: #2a2724;
+    --muted: #7a716a;
+    --accent: #b0563f;
+    --paper: #fffdf9;
+    --card: #f5efe6;
+    --line: #e4dacd;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: #e9e4dc; }
+  body {
+    margin: 0 auto;
+    max-width: 210mm;
+    background: var(--paper);
+    color: var(--ink);
+    font: 10.5pt/1.5 var(--serif);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page { padding: 16mm 15mm; }
+  @media print {
+    html { background: none; }
+    body { max-width: none; background: none; }
+    .page { padding: 0; }
+  }
+
+  /* Masthead */
+  .masthead { display: flex; justify-content: space-between; align-items: flex-end;
+              border-bottom: 1.5pt solid var(--ink); padding-bottom: 4mm; margin-bottom: 7mm; }
+  .masthead .label { font: 600 8pt/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .masthead h1 { font-size: 30pt; line-height: 1; margin: 2mm 0 0; font-weight: 400; }
+  .masthead .year { font-size: 54pt; line-height: .8; font-weight: 400; color: var(--accent); }
+  .masthead .who { font: 9pt/1.4 var(--sans); color: var(--muted); margin-top: 2mm; }
+
+  h2 { font: 600 8pt/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+       color: var(--accent); margin: 0 0 3mm; break-after: avoid; }
+  /* Long sections may continue on the next sheet; single cards and items never split */
+  section { margin-bottom: 7mm; }
+  .keep, .essence, .step, .closing, .moments li, .two li { break-inside: avoid; }
+
+  /* Three words + book title */
+  .essence { display: grid; grid-template-columns: 1.3fr 1fr; gap: 6mm; align-items: center; }
+  .words { display: flex; flex-wrap: wrap; gap: 3mm; }
+  .words span { font-size: 16pt; padding: 1.2mm 4.5mm; border: 1pt solid var(--accent); border-radius: 20mm; }
+  .book { background: var(--card); padding: 4mm 5mm; border-left: 3pt solid var(--accent); }
+  .book .title { font-size: 15pt; font-style: italic; line-height: 1.25; }
+
+  /* Life areas */
+  .areas { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .area { background: var(--card); padding: 3mm 4mm; border-radius: 1.5mm; break-inside: avoid; }
+  .area h3 { font: 600 8.5pt/1.3 var(--sans); margin: 0 0 1mm; }
+  .area p { margin: 0; }
+
+  /* Sentence starters and questions */
+  .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 6mm; }
+  .pair { border-top: .75pt solid var(--line); padding-top: 2mm; break-inside: avoid; }
+  .pair .q { font: 8.5pt/1.35 var(--sans); color: var(--muted); }
+  .pair .a { margin-top: .5mm; }
+
+  /* Best moments */
+  .moments ul { margin: 0; padding-left: 4.5mm; }
+  .moments li { margin-bottom: 1.5mm; }
+  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 4mm; }
+  .photos figure { margin: 0; break-inside: avoid; }
+  .photos img, .photos .placeholder { width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+                                     border-radius: 1.5mm; display: block; background: var(--line); }
+  .photos figcaption { font: 8pt/1.3 var(--sans); color: var(--muted); margin-top: 1mm; }
+
+  /* Accomplishments and challenges */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .two ol { margin: 0; padding-left: 5mm; }
+  .two li { margin-bottom: 2mm; }
+  .two .detail { display: block; font: 8.5pt/1.4 var(--sans); color: var(--muted); }
+
+  .closing { background: var(--card); padding: 4mm 5mm; border-radius: 1.5mm; font-style: italic; }
+
+  /* Three short columns: triplets, continue/stop/start, people/things/services */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .cell { background: var(--card); padding: 3mm 4mm; border-radius: 1.5mm; break-inside: avoid; }
+  .cell h3 { font: 600 8.5pt/1.3 var(--sans); margin: 0 0 1mm; }
+  .cell p { margin: 0; }
+  .cell ul { margin: 0; padding-left: 4mm; }
+  .cell li { margin-bottom: .8mm; }
+  .focus { margin-bottom: 4mm; break-inside: avoid; }
+  .focus > h3 { font-size: 13pt; font-weight: 400; margin: 0 0 1.5mm; }
+
+  /* The next small step */
+  .step { border: 1pt solid var(--accent); border-radius: 1.5mm; padding: 4mm 5mm; }
+  .step .what { font-size: 14pt; line-height: 1.3; }
+  .step .when { font: 9pt/1.4 var(--sans); color: var(--muted); margin-top: 1mm; }
+
+  .signature { display: grid; grid-template-columns: 1fr 2fr; gap: 8mm; margin-top: 12mm; }
+  .signature div { border-top: .75pt solid var(--ink); padding-top: 1.5mm;
+                   font: 8pt/1.3 var(--sans); color: var(--muted); }
+
+  footer { margin-top: 6mm; padding-top: 2mm; border-top: .75pt solid var(--line);
+           font: 7pt/1.4 var(--sans); color: var(--muted); }
+  /* shared print styles: end */
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="masthead">
+    <div>
+      <div class="label">Looking ahead</div>
+      <h1>My year ahead</h1>
+      <div class="who">Lana · written in December 2026</div>
+    </div>
+    <div class="year">2027</div>
+  </header>
+
+  <section class="essence">
+    <div class="book">
+      <h2>An ideal year</h2>
+      <div>Slow mornings, a book finished every month, and a summer by the sea with everyone I love at one table.</div>
+    </div>
+    <div>
+      <h2>My word for the year</h2>
+      <div class="words"><span>Lightness</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What this year will be about</h2>
+    <div class="areas">
+      <div class="area"><h3>Personal life, family</h3><p>See my parents every two months, not twice a year.</p></div>
+      <div class="area"><h3>Career, studies</h3><p>Teach one more workshop.</p></div>
+      <div class="area"><h3>Friends, community</h3><p>Keep the monthly dinners.</p></div>
+      <div class="area"><h3>Rest, hobbies, creativity</h3><p>Draw something every week, even badly.</p></div>
+      <div class="area"><h3>Physical health, fitness</h3><p>Sleep before midnight on weekdays.</p></div>
+      <div class="area"><h3>Mental health, self-knowledge</h3><p>Notice tiredness sooner.</p></div>
+      <div class="area"><h3>Habits that shape me</h3><p>Keep it as it is.</p></div>
+      <div class="area"><h3>A better tomorrow</h3><p>Help at the language café once a month.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Magical triplets</h2>
+    <div class="three">
+      <div class="cell"><h3>I will love about myself</h3><ul><li>Curiosity</li><li>Stubbornness</li><li>My laugh</li></ul></div>
+      <div class="cell"><h3>I am ready to let go of</h3><ul><li>Late-night work</li><li>Old boxes</li><li>Other people's plans</li></ul></div>
+      <div class="cell"><h3>My pillars in rough times</h3><ul><li>Anna</li><li>My sister</li><li>My teacher</li></ul></div>
+      <div class="cell"><h3>I will say no to</h3><ul><li>A second project</li><li>Meetings at lunch</li><li>Guilt</li></ul></div>
+      <div class="cell"><h3>Every morning</h3><ul><li>Open the window</li><li>Make the bed</li><li>Coffee, no phone</li></ul></div>
+      <div class="cell"><h3>I will visit</h3><ul><li>Japan</li><li>The sea in May</li><li>My old school</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<div class="page">
+  <section>
+    <h2>Six sentences about my year</h2>
+    <div class="pairs">
+      <div class="pair"><div class="q">I will stop putting off</div><div class="a">The dentist.</div></div>
+      <div class="pair"><div class="q">I will draw the most energy from</div><div class="a">Long walks and good questions.</div></div>
+      <div class="pair"><div class="q">I will be bravest when</div><div class="a">I say what I think in the first five minutes.</div></div>
+      <div class="pair"><div class="q">I will say yes when</div><div class="a">It scares me a little and pleases me a lot.</div></div>
+      <div class="pair"><div class="q">I advise myself to</div><div class="a">Leave earlier.</div></div>
+      <div class="pair"><div class="q">This year will be special for me because</div><div class="a">I'm not in a hurry any more.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The first stretch · January to March</h2>
+    <div class="focus">
+      <h3>Physical health</h3>
+      <div class="three">
+        <div class="cell"><h3>Continue</h3><p>Walking to work.</p></div>
+        <div class="cell"><h3>Stop</h3><p>Answering messages after ten.</p></div>
+        <div class="cell"><h3>Start</h3><p>In bed by half past eleven, Sunday to Thursday.</p></div>
+      </div>
+    </div>
+    <div class="focus">
+      <h3>Rest and creativity</h3>
+      <div class="three">
+        <div class="cell"><h3>Continue</h3><p>Drawing on trains.</p></div>
+        <div class="cell"><h3>Stop</h3><p>Waiting for a free weekend.</p></div>
+        <div class="cell"><h3>Start</h3><p>One hour of drawing on Saturday mornings.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>My first small step</h2>
+    <div class="step">
+      <div class="what">Put the sketchbook and one pen on the kitchen table.</div>
+      <div class="when">Friday evening, 5 minutes</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>When it gets hard</h2>
+    <div class="pairs">
+      <div class="pair"><div class="q">I will forget about this plan, unless</div><div class="a">This page hangs on the fridge.</div></div>
+      <div class="pair"><div class="q">I can lean on</div><div class="a">Anna, and the Saturday call with my sister.</div></div>
+      <div class="pair"><div class="q">My first check-in</div><div class="a">31 January 2027</div></div>
+    </div>
+  </section>
+
+  <section class="keep">
+    <div class="closing">I believe anything is possible this year.</div>
+    <div class="signature"><div>Date</div><div>Signature</div></div>
+  </section>
+
+  <footer>
+    Made with the all-year-round skills. Questions adapted from YearCompass (yearcompass.com),
+    with exercises from “Перезагрузка 2025” by Lana Novikova. Licensed under CC BY-NC-SA 4.0.
+    Not affiliated with or endorsed by YearCompass.
+  </footer>
+</div>
+
+</body>
+</html>

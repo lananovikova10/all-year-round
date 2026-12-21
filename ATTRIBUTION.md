@@ -4,7 +4,7 @@ This repository builds on the work of others. This file lists what comes from wh
 
 ## YearCompass
 
-Most of the reflection and planning flow in this repository is adapted from **YearCompass**.
+Most of the reflection and planning flow in this repository is adapted from **YearCompass**: all of `year-review`, and part 1 of `year-ahead`.
 
 - **Work:** YearCompass booklet (English, en-GB, A4 printable edition)
 - **Creator:** the YearCompass team, Budapest, Hungary
@@ -27,6 +27,8 @@ Some complementary exercises come from a planning workbook written by **Lana Nov
 
 - **Copyright:** © 2025 Lana Novikova
 - **License in this repository:** CC BY-NC-SA 4.0, the same as the rest of the content
+- **Used in:** `perma-check`, `gratitude`, `free-writing`, `year-checkin`, and part 2 of `year-ahead`
+- **Changes made:** turned the worksheets into conversations, translated the prompts into English, combined the small-step tasks into the check-in, and made the year and the planning period variable. `free-writing` keeps the original Russian sentence starters, lightly adapted.
 
 ## Frameworks referenced
 

@@ -71,7 +71,7 @@ Go through these areas and ask what was significant in each. Offer them two or t
 
 Use the event list from step 2 to prompt memory ("You mentioned the move in April. Anything else in personal life?"). An area with nothing to say is fine; record it as empty.
 
-If a `perma-check` skill is available, you may mention once that it offers a deeper look at life areas, and continue.
+If a `perma-check` skill is available, offer it once as a deeper look at life areas. If they say yes, run it, then come back here. Otherwise continue.
 
 ### 4. Six sentences (`sentences`)
 
@@ -93,7 +93,7 @@ The person completes six sentences:
 - What is the best thing you found out about yourself?
 - What are you most grateful for?
 
-If a `gratitude` skill is available, you may mention after the last question that it offers a longer gratitude exercise, and continue.
+If a `gratitude` skill is available, offer it once after the last question as a longer exercise, now or after the review. If they choose now, run it, then come back here. Otherwise continue.
 
 ### 6. The best moments (`moments`)
 
@@ -141,7 +141,7 @@ Then tell them the review is done. Suggest they rest before planning the next ye
 3. If you can open or render the page, check it: nothing overflows, nothing private is on it, the text is in the right language.
 4. Tell the person how to print it: open the HTML file in a browser and print, or "Save as PDF". If you cannot write files, give them the complete HTML in one block to save as a `.html` file.
 5. Set `status: done` in the journal.
-6. Mention what can come next, in one or two sentences: planning the coming year with the `year-ahead` skill, when they are rested.
+6. Mention what can come next, in one or two sentences: planning the coming year with the `year-ahead` skill, when they are rested, and the `gratitude` exercise if they wanted to do it after the review.
 
 ## Common mistakes
 
