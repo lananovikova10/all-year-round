@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<!--
+  Printable "My past year" page for the year-review skill.
+
+  How to fill it (for the agent):
+  - Copy this file to my-year/<year>-review.html and edit the copy.
+  - Replace every sample text with the person's own words from the journal, in their language.
+    Translate the headings and labels into that language too.
+  - Delete any <section> whose step is in the journal's `skipped` or `private` list.
+    Delete an area card when the person had nothing for that area.
+  - Photos: use only the ones the person chose (up to 6). Point src at the file,
+    relative to this HTML file. Delete the whole .photos block if there are none.
+  - Keep the footer: it carries the YearCompass attribution the license requires.
+  - Keep the page self-contained: no external fonts, scripts or stylesheets.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My past year · 2026</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 16mm; }
+
+  :root {
+    --ink: #2a2724;
+    --muted: #7a716a;
+    --accent: #b0563f;
+    --paper: #fffdf9;
+    --card: #f5efe6;
+    --line: #e4dacd;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: #e9e4dc; }
+  body {
+    margin: 0 auto;
+    max-width: 210mm;
+    background: var(--paper);
+    color: var(--ink);
+    font: 10.5pt/1.5 var(--serif);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page { padding: 16mm 15mm; }
+  @media print {
+    html { background: none; }
+    body { max-width: none; }
+    .page { padding: 0; }
+    .page + .page { break-before: page; }
+  }
+
+  /* Masthead */
+  .masthead { display: flex; justify-content: space-between; align-items: flex-end;
+              border-bottom: 1.5pt solid var(--ink); padding-bottom: 4mm; margin-bottom: 7mm; }
+  .masthead .label { font: 600 8pt/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .masthead h1 { font-size: 30pt; line-height: 1; margin: 2mm 0 0; font-weight: 400; }
+  .masthead .year { font-size: 54pt; line-height: .8; font-weight: 400; color: var(--accent); }
+  .masthead .who { font: 9pt/1.4 var(--sans); color: var(--muted); margin-top: 2mm; }
+
+  h2 { font: 600 8pt/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+       color: var(--accent); margin: 0 0 3mm; }
+  section { margin-bottom: 7mm; break-inside: avoid; }
+
+  /* Three words + book title */
+  .essence { display: grid; grid-template-columns: 1.3fr 1fr; gap: 6mm; align-items: center; }
+  .words { display: flex; flex-wrap: wrap; gap: 3mm; }
+  .words span { font-size: 16pt; padding: 1.2mm 4.5mm; border: 1pt solid var(--accent); border-radius: 20mm; }
+  .book { background: var(--card); padding: 4mm 5mm; border-left: 3pt solid var(--accent); }
+  .book .title { font-size: 15pt; font-style: italic; line-height: 1.25; }
+
+  /* Life areas */
+  .areas { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .area { background: var(--card); padding: 3mm 4mm; border-radius: 1.5mm; break-inside: avoid; }
+  .area h3 { font: 600 8.5pt/1.3 var(--sans); margin: 0 0 1mm; }
+  .area p { margin: 0; }
+
+  /* Sentence starters and questions */
+  .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 6mm; }
+  .pair { border-top: .75pt solid var(--line); padding-top: 2mm; break-inside: avoid; }
+  .pair .q { font: 8.5pt/1.35 var(--sans); color: var(--muted); }
+  .pair .a { margin-top: .5mm; }
+
+  /* Best moments */
+  .moments ul { margin: 0; padding-left: 4.5mm; }
+  .moments li { margin-bottom: 1.5mm; }
+  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 4mm; }
+  .photos figure { margin: 0; break-inside: avoid; }
+  .photos img, .photos .placeholder { width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+                                     border-radius: 1.5mm; display: block; background: var(--line); }
+  .photos figcaption { font: 8pt/1.3 var(--sans); color: var(--muted); margin-top: 1mm; }
+
+  /* Accomplishments and challenges */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .two ol { margin: 0; padding-left: 5mm; }
+  .two li { margin-bottom: 2mm; }
+  .two .detail { display: block; font: 8.5pt/1.4 var(--sans); color: var(--muted); }
+
+  .closing { background: var(--card); padding: 4mm 5mm; border-radius: 1.5mm; font-style: italic; }
+
+  footer { margin-top: 6mm; padding-top: 2mm; border-top: .75pt solid var(--line);
+           font: 7pt/1.4 var(--sans); color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="masthead">
+    <div>
+      <div class="label">Looking back</div>
+      <h1>My past year</h1>
+      <div class="who">Lana · written in December 2026</div>
+    </div>
+    <div class="year">2026</div>
+  </header>
+
+  <section class="essence">
+    <div>
+      <h2>The year in three words</h2>
+      <div class="words"><span>Moving</span><span>Learning</span><span>Home</span></div>
+    </div>
+    <div class="book">
+      <h2>If this year were a book</h2>
+      <div class="title">“The Year I Unpacked Everything”</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What this year was about</h2>
+    <div class="areas">
+      <div class="area"><h3>Personal life, family</h3><p>Moved into a new flat and finally made it feel like home.</p></div>
+      <div class="area"><h3>Career, studies</h3><p>Shipped the project I had been carrying since spring.</p></div>
+      <div class="area"><h3>Friends, community</h3><p>Started a monthly dinner with old friends.</p></div>
+      <div class="area"><h3>Rest, hobbies, creativity</h3><p>Picked up drawing again, mostly on trains.</p></div>
+      <div class="area"><h3>Physical health, fitness</h3><p>Walked to work most days from May.</p></div>
+      <div class="area"><h3>Mental health, self-knowledge</h3><p>Learned to notice when I'm running on empty.</p></div>
+      <div class="area"><h3>Habits that shape me</h3><p>Morning pages, three times a week.</p></div>
+      <div class="area"><h3>A better tomorrow</h3><p>Volunteered at the local library's language café.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Six sentences about my year</h2>
+    <div class="pairs">
+      <div class="pair"><div class="q">The wisest decision I made</div><div class="a">Saying no to the second project.</div></div>
+      <div class="pair"><div class="q">The biggest lesson I learned</div><div class="a">Rest is part of the plan, not a reward.</div></div>
+      <div class="pair"><div class="q">The biggest risk I took</div><div class="a">Signing the lease before I was sure.</div></div>
+      <div class="pair"><div class="q">The biggest surprise</div><div class="a">How much I enjoyed teaching.</div></div>
+      <div class="pair"><div class="q">The most important thing I did for others</div><div class="a">Helped my sister through her move.</div></div>
+      <div class="pair"><div class="q">The biggest thing I finished</div><div class="a">The course I started three times.</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="page">
+  <section>
+    <h2>Six questions about my year</h2>
+    <div class="pairs">
+      <div class="pair"><div class="q">What I'm most proud of</div><div class="a">Not giving up in March.</div></div>
+      <div class="pair"><div class="q">Three people who influenced me most</div><div class="a">Anna, my manager, my teacher.</div></div>
+      <div class="pair"><div class="q">Three people I influenced most</div><div class="a">My team, my niece, a mentee.</div></div>
+      <div class="pair"><div class="q">What I didn't manage to do</div><div class="a">The trip to Japan. Next year.</div></div>
+      <div class="pair"><div class="q">The best thing I found out about myself</div><div class="a">I'm braver in a new language than I thought.</div></div>
+      <div class="pair"><div class="q">What I'm most grateful for</div><div class="a">Friends who showed up with boxes.</div></div>
+    </div>
+  </section>
+
+  <section class="moments">
+    <h2>The best moments</h2>
+    <ul>
+      <li>The first breakfast on the new balcony: cold coffee, the smell of rain, nobody in a hurry.</li>
+      <li>The hike in May, when we got lost and it didn't matter.</li>
+      <li>The concert in September, singing along with a thousand strangers.</li>
+    </ul>
+    <div class="photos">
+      <figure><div class="placeholder"></div><figcaption>Balcony, April</figcaption></figure>
+      <figure><div class="placeholder"></div><figcaption>The hike, May</figcaption></figure>
+      <figure><div class="placeholder"></div><figcaption>Concert, September</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Three accomplishments</h2>
+      <ol>
+        <li>Finished the course<span class="detail">An hour every Sunday. Anna kept asking how it was going.</span></li>
+        <li>Moved house<span class="detail">A spreadsheet, two weekends and five friends.</span></li>
+        <li>Shipped the project<span class="detail">Cut the scope in half and said so early.</span></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Three challenges</h2>
+      <ol>
+        <li>Burnout in March<span class="detail">Took a week off. Learned to ask for help sooner.</span></li>
+        <li>A new language at work<span class="detail">My teacher, and a lot of patience with myself.</span></li>
+        <li>Long distance from family<span class="detail">Weekly calls. Distance is easier when it's routine.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Goodbye to this year</h2>
+    <div class="closing">Thank you for the boxes, the long walks and the quiet mornings. I'm taking the calm with me and leaving the rush behind.</div>
+  </section>
+
+  <footer>
+    Made with the all-year-round skills. Questions adapted from YearCompass (yearcompass.com),
+    licensed under CC BY-NC-SA 4.0. Not affiliated with or endorsed by YearCompass.
+  </footer>
+</div>
+
+</body>
+</html>
