@@ -18,6 +18,7 @@
 <meta charset="utf-8">
 <title>My past year · 2026</title>
 <style>
+  /* shared print styles: start (edit shared/print.css, then run scripts/sync-shared.sh) */
   @page { size: A4; margin: 14mm 15mm 16mm; }
 
   :root {
@@ -45,9 +46,8 @@
   .page { padding: 16mm 15mm; }
   @media print {
     html { background: none; }
-    body { max-width: none; }
+    body { max-width: none; background: none; }
     .page { padding: 0; }
-    .page + .page { break-before: page; }
   }
 
   /* Masthead */
@@ -59,8 +59,10 @@
   .masthead .who { font: 9pt/1.4 var(--sans); color: var(--muted); margin-top: 2mm; }
 
   h2 { font: 600 8pt/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
-       color: var(--accent); margin: 0 0 3mm; }
-  section { margin-bottom: 7mm; break-inside: avoid; }
+       color: var(--accent); margin: 0 0 3mm; break-after: avoid; }
+  /* Long sections may continue on the next sheet; single cards and items never split */
+  section { margin-bottom: 7mm; }
+  .keep, .essence, .step, .closing, .moments li, .two li { break-inside: avoid; }
 
   /* Three words + book title */
   .essence { display: grid; grid-template-columns: 1.3fr 1fr; gap: 6mm; align-items: center; }
@@ -98,8 +100,28 @@
 
   .closing { background: var(--card); padding: 4mm 5mm; border-radius: 1.5mm; font-style: italic; }
 
+  /* Three short columns: triplets, continue/stop/start, people/things/services */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .cell { background: var(--card); padding: 3mm 4mm; border-radius: 1.5mm; break-inside: avoid; }
+  .cell h3 { font: 600 8.5pt/1.3 var(--sans); margin: 0 0 1mm; }
+  .cell p { margin: 0; }
+  .cell ul { margin: 0; padding-left: 4mm; }
+  .cell li { margin-bottom: .8mm; }
+  .focus { margin-bottom: 4mm; break-inside: avoid; }
+  .focus > h3 { font-size: 13pt; font-weight: 400; margin: 0 0 1.5mm; }
+
+  /* The next small step */
+  .step { border: 1pt solid var(--accent); border-radius: 1.5mm; padding: 4mm 5mm; }
+  .step .what { font-size: 14pt; line-height: 1.3; }
+  .step .when { font: 9pt/1.4 var(--sans); color: var(--muted); margin-top: 1mm; }
+
+  .signature { display: grid; grid-template-columns: 1fr 2fr; gap: 8mm; margin-top: 12mm; }
+  .signature div { border-top: .75pt solid var(--ink); padding-top: 1.5mm;
+                   font: 8pt/1.3 var(--sans); color: var(--muted); }
+
   footer { margin-top: 6mm; padding-top: 2mm; border-top: .75pt solid var(--line);
            font: 7pt/1.4 var(--sans); color: var(--muted); }
+  /* shared print styles: end */
 </style>
 </head>
 <body>

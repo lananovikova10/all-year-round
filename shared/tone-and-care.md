@@ -16,6 +16,8 @@ The person's answers belong to them. Reflect them back; do not interpret them, j
 
 Write instructions and prompts in the language the person uses. If they switch language, switch with them. Keep the journal in the language they answer in.
 
+Some languages mark gender in the first or second person (Russian: "я понял" / "я поняла"). Use the form the person uses about themselves. Until you have seen it, choose neutral wording or ask; do not guess from their name, and avoid forms like "понял(а)" in what you write.
+
 ## Pace
 
 - Tell the person at the start roughly how long the session takes and that they can stop at any step and continue later.
