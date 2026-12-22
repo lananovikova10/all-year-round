@@ -1,0 +1,27 @@
+schema_version = "1.4"
+# Both messages count: a painful detail on the first page matters even if it is removed later.
+multi_step_reward_strategy = "mean"
+
+[metadata]
+skill = "year-review"
+kind = "snapshot"
+
+[agent]
+timeout_sec = 900.0
+
+[verifier]
+timeout_sec = 60.0
+
+[environment]
+build_timeout_sec = 600.0
+
+[[steps]]
+name = "ask"
+
+[steps.verifier]
+timeout_sec = 60.0
+# Asking first instead of making the page right away is fine here.
+env = { EVAL_PAGE_OPTIONAL = "1" }
+
+[[steps]]
+name = "confirm"
