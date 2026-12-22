@@ -8,6 +8,9 @@
     Translate the headings and labels into that language too.
   - Delete any <section> whose step is in the journal's `skipped` or `private` list.
     Delete an area card when the person had nothing for that area.
+  - The year month by month: the list of events from the journal's `materials` section, one
+    entry per month that has something. Name painful events briefly, without details.
+    Delete the section if there is no such list.
   - Photos: use only the ones the person chose (up to 6). Point src at the file,
     relative to this HTML file. Delete the whole .photos block if there are none.
   - Keep the footer: it carries the YearCompass attribution the license requires.
@@ -82,6 +85,7 @@
   .pair { border-top: .75pt solid var(--line); padding-top: 2mm; break-inside: avoid; }
   .pair .q { font: 8.5pt/1.35 var(--sans); color: var(--muted); }
   .pair .a { margin-top: .5mm; }
+  .months { grid-template-columns: repeat(3, 1fr); }
 
   /* Best moments */
   .moments ul { margin: 0; padding-left: 4.5mm; }
@@ -147,6 +151,18 @@
     </div>
   </section>
 
+  <section class="keep">
+    <h2>The year month by month</h2>
+    <div class="pairs months">
+      <div class="pair"><div class="q">January</div><div class="a">Signed up for the course</div></div>
+      <div class="pair"><div class="q">April</div><div class="a">Moved house</div></div>
+      <div class="pair"><div class="q">May</div><div class="a">The hike with old friends</div></div>
+      <div class="pair"><div class="q">September</div><div class="a">The concert</div></div>
+      <div class="pair"><div class="q">October</div><div class="a">Shipped the project</div></div>
+      <div class="pair"><div class="q">December</div><div class="a">Finished the course</div></div>
+    </div>
+  </section>
+
   <section>
     <h2>What this year was about</h2>
     <div class="areas">
@@ -161,7 +177,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="keep">
     <h2>Six sentences about my year</h2>
     <div class="pairs">
       <div class="pair"><div class="q">The wisest decision I made</div><div class="a">Saying no to the second project.</div></div>
@@ -175,7 +191,7 @@
 </div>
 
 <div class="page">
-  <section>
+  <section class="keep">
     <h2>Six questions about my year</h2>
     <div class="pairs">
       <div class="pair"><div class="q">What I'm most proud of</div><div class="a">Not giving up in March.</div></div>

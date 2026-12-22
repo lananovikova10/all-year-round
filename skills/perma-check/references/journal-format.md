@@ -32,6 +32,7 @@ A journal file has YAML frontmatter and one `##` section per step. Section headi
 type: review            # review | plan | checkin | perma | gratitude | free-writing
 year: 2026              # dated files use `date: 2027-03-31` instead
 language: ru            # language the person answers in
+address: feminine       # feminine | masculine | neutral; only if the language marks gender
 status: in-progress     # in-progress | done
 started: 2026-12-27
 updated: 2026-12-28
@@ -48,7 +49,7 @@ private: [forgiveness]  # sections left out of the printable page
 
 ## Writing rules
 
-1. **Save after every finished step**, not only at the end. Update `done`, `updated` and the section itself. A person who closes the chat halfway loses nothing.
+1. **Save every answer before you reply to it**, also in the middle of a step that takes several messages. Update the section and `updated`; add the step to `done` only when it is finished. A person who closes the chat halfway loses nothing. Say that something is saved or written down only after the file is written.
 2. **Keep the person's own words.** Fix obvious typos only. Do not polish, summarise or rewrite their answers into nicer prose; the journal is theirs.
 3. **Mark skipped steps.** Add the step id to `skipped` and write `_Skipped_` under its heading, so a later session knows not to ask again unless the person wants to.
 4. **Mark private steps.** Steps the person does not want on the printable page go into `private`. The section stays in the journal. Another skill may read a private section for context, but must not quote it or bring it up unless the person does.
@@ -58,5 +59,5 @@ private: [forgiveness]  # sections left out of the printable page
 
 At the start of every session, look for an existing journal for the same type and year. For dated files, look at the newest one: if it is `in-progress`, offer to continue it or start a new one; if it is `done`, start a new one.
 
-- **If one exists with `status: in-progress`:** tell the person which steps are done and offer to continue from the first step that is neither in `done` nor in `skipped`. Read the earlier sections before you continue, so you do not ask for things they already told you.
+- **If one exists with `status: in-progress`:** tell the person which steps are done and offer to continue from the first step that is neither in `done` nor in `skipped`. If that step already has some answers, ask only for the missing ones. Read the earlier sections before you continue, so you do not ask for things they already told you.
 - **If a review or plan exists with `status: done`:** ask whether they want to look at it, add to it, or start over. Never overwrite a finished journal without a clear yes.
