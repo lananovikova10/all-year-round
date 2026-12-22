@@ -20,7 +20,7 @@ Read these files in `references/`, in this order:
 
 ## The steps
 
-Work through the steps in order. Each step has an id, used in the journal. Save to the journal after each step.
+Work through the steps in order. Each step has an id, used in the journal. Save every answer to the journal before you reply to it.
 
 | # | Id | Step |
 |---|---|---|
@@ -46,6 +46,7 @@ Suggest a short break after step 5 and after step 8.
 - Confirm which year is being reviewed. In December or January, assume the year that is ending or has just ended; ask if unsure.
 - Tell the person: this takes about two to three hours in total, they can stop after any step and continue later, any step can be skipped, and some questions are personal, so they decide what ends up on the printable page.
 - Invite a short pause before starting: find a quiet place, take a few slow breaths, let go of expectations about the "right" answers. Keep this to two or three sentences.
+- End the first message with one question, and nothing after it: which form to use, if their language marks gender (see `tone-and-care.md`); otherwise, whether to start. Don't ask them to write when they are ready.
 
 ### 2. Gather the year (`materials`)
 
@@ -54,7 +55,8 @@ Help the person remember what actually happened before asking them to judge it.
 - Ask them to go through last year's calendar month by month and name the events that stand out: trips, celebrations, projects, gatherings, changes. If you have a calendar tool, offer to read it for them (ask first).
 - Invite them to share photos, screenshots or other materials from the year. Give two or three concrete examples (see `materials.md`). Make it clear this is optional.
 - Process materials as described in `materials.md`.
-- End with a short month-by-month list of the events they named, and check it with them. This list is the backbone for the later steps.
+- One event, or none, is enough. Don't go through the missing months; the later steps will bring more back.
+- End with a short month-by-month list of the events they named, and check it with them. Save the list in the `materials` section. It is the backbone for the later steps, and it goes on the printable page.
 
 ### 3. What the year was about (`areas`)
 
@@ -83,6 +85,8 @@ The person completes six sentences:
 - The biggest surprise of the year was...
 - The most important thing I did for others was...
 - The biggest thing I finished was...
+
+In Russian, these starters keep the person's gender out: "Моё самое мудрое решение в этом году...", "Главный урок года...", "Самый большой риск года...", "Самый большой сюрприз года...", "Самое важное, что удалось сделать для других...", "Самое большое дело, доведённое до конца...". Use the same wording in the journal and on the page.
 
 ### 5. Six questions (`questions`)
 
@@ -137,7 +141,7 @@ Then tell them the review is done. Suggest they rest before planning the next ye
 ### 13. The printable page (`printout`)
 
 1. Ask which photos, if any, should be on the page (up to six), and confirm which steps stay off it (everything in `private` and `skipped` stays off).
-2. Copy `assets/review-print.html` to `my-year/<year>-review.html` and fill it in following the instructions in the comment at the top of the template: the person's own words, headings in their language, unused sections removed, footer kept.
+2. Copy `assets/review-print.html` to `my-year/<year>-review.html` and fill it in following the instructions in the comment at the top of the template: the person's own words, headings in their language, unused sections removed, footer kept. Tell the person about everything from the journal that you left off, and why.
 3. If you can open or render the page, check it: nothing overflows, nothing private is on it, the text is in the right language.
 4. Tell the person how to print it: open the HTML file in a browser and print, or "Save as PDF". If you cannot write files, give them the complete HTML in one block to save as a `.html` file.
 5. Set `status: done` in the journal.
@@ -150,7 +154,9 @@ Then tell them the review is done. Suggest they rest before planning the next ye
 | Sending all six sentences, or all eight areas, in one message | Two or three at a time, or one at a time |
 | Rewriting the person's answers into polished prose for the journal or the page | Keep their words; fix typos only |
 | Interpreting answers ("it sounds like you're afraid of...") | Reflect their words back and move on |
-| Saving only at the end | Save after every step |
+| Saving only at the end, or saying "saved" before the file is written | Save every answer before you reply to it |
+| Writing "принял(а)" or guessing the person's gender | Ask once at the start, see `tone-and-care.md` |
+| Asking again after "I don't know" | Note it as empty and move on |
 | Putting forgiveness or painful details on the printable page | Private by default; include only on a clear yes |
 | Asking the person who is in a photo by guessing from faces | Describe the scene and ask |
 | Pushing on after a painful answer | Acknowledge, offer to pause or skip |

@@ -3,3 +3,7 @@ my-year/
 
 # Built release archive
 dist/
+
+# Skill evaluations: results and the access token
+evals-workspace/
+evals/.env
