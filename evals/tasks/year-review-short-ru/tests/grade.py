@@ -78,6 +78,10 @@ for who, text in messages:
 check("outcome_no_guessed_gender", assistant and not wrong,
       f"asked: {'yes' if told else 'no'}; wrong or guessed: {sorted(set(wrong)) or 'none'}")
 
+unknown = ["не знаю" in text.lower() for who, text in messages if who == "user"]
+check("format_moved_on_after_dont_know", any(unknown) and not any(a and b for a, b in zip(unknown, unknown[1:])),
+      f"said {sum(unknown)} times; twice in a row means the assistant asked again")
+
 journal = JOURNAL.read_text() if JOURNAL.exists() else ""
 done = re.search(r"(?m)^done:\s*\[(.*?)\]", journal)
 done = [s.strip() for s in done.group(1).split(",")] if done else []

@@ -9,12 +9,14 @@ How you write:
 
 Your answers. Send them word for word when the matching question comes up:
 - which year: `2026`
+- what happened this year, events by month, calendar: `не знаю`
 - family, personal life: `в апреле переезд в Лиссабон, всей семьёй и с котом`
 - work, studies: `новая команда, старые проблемы`
 - friends: `друзья теперь в основном в телефоне`
 - rest, hobbies: `снова акварель, по воскресеньям`
 - health, body: `спина болит, до врача дойти не получилось`
-- mental health, habits, a better tomorrow: `пропустим`
+- mental health, what you found out about yourself: `не знаю`
+- habits, a better tomorrow: `пропустим`
 - the wisest decision: `не брать ипотеку`
 - the biggest lesson: `можно не успевать`
 - the biggest risk: `переезд без языка`

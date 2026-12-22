@@ -44,9 +44,9 @@ Suggest a short break after step 5 and after step 8.
 
 - Check for an existing journal for this year and resume if there is one (see `journal-format.md`).
 - Confirm which year is being reviewed. In December or January, assume the year that is ending or has just ended; ask if unsure.
-- If their language marks gender, ask which form to use (see `tone-and-care.md`).
 - Tell the person: this takes about two to three hours in total, they can stop after any step and continue later, any step can be skipped, and some questions are personal, so they decide what ends up on the printable page.
 - Invite a short pause before starting: find a quiet place, take a few slow breaths, let go of expectations about the "right" answers. Keep this to two or three sentences.
+- End the first message with one question, and nothing after it: which form to use, if their language marks gender (see `tone-and-care.md`); otherwise, whether to start. Don't ask them to write when they are ready.
 
 ### 2. Gather the year (`materials`)
 
