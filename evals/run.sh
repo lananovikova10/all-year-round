@@ -47,7 +47,8 @@ MODEL="${EVAL_MODEL:-$default_model}"
 USER_MODEL="${EVAL_USER_MODEL:-$default_model}"
 
 for arm in $arms; do
-  args=(run --path "$task" --env docker --yes --n-attempts "${ATTEMPTS:-1}"
+  # One at a time: installing Claude Code in several containers at once times out.
+  args=(run --path "$task" --env docker --yes --n-attempts "${ATTEMPTS:-1}" --n-concurrent 1
         --jobs-dir "$root/evals-workspace/iteration-$iteration"
         --job-name "$case_name--${arm}_skill${DRY_RUN:+--dry-run}")
   if [ -n "${DRY_RUN:-}" ]; then
